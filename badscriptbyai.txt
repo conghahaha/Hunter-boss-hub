@@ -1,0 +1,128 @@
+
+-- KING EMPIRE HUB v1.0
+-- Roblox Studio LocalScript
+-- UI Demo
+
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+
+local Player = Players.LocalPlayer
+
+local GUI = Instance.new("ScreenGui")
+GUI.Name = "KingEmpireHub"
+GUI.ResetOnSpawn = false
+GUI.Parent = Player:WaitForChild("PlayerGui")
+
+local Main = Instance.new("Frame")
+Main.Size = UDim2.fromOffset(520, 330)
+Main.Position = UDim2.new(0.5, -260, 0.5, -165)
+Main.BackgroundColor3 = Color3.fromRGB(10, 15, 30)
+Main.Parent = GUI
+
+Instance.new("UICorner", Main).CornerRadius =
+    UDim.new(0, 12)
+
+local Stroke = Instance.new("UIStroke", Main)
+Stroke.Color = Color3.fromRGB(30, 130, 255)
+Stroke.Thickness = 2
+
+local Title = Instance.new("TextLabel")
+Title.Size = UDim2.new(1, 0, 0, 55)
+Title.BackgroundTransparency = 1
+Title.Text = "👑 KING EMPIRE HUB"
+Title.TextColor3 = Color3.fromRGB(255, 210, 100)
+Title.TextSize = 25
+Title.Font = Enum.Font.GothamBold
+Title.Parent = Main
+
+local Sidebar = Instance.new("Frame")
+Sidebar.Position = UDim2.fromOffset(10, 65)
+Sidebar.Size = UDim2.fromOffset(145, 250)
+Sidebar.BackgroundTransparency = 1
+Sidebar.Parent = Main
+
+local Content = Instance.new("Frame")
+Content.Position = UDim2.fromOffset(165, 65)
+Content.Size = UDim2.fromOffset(345, 250)
+Content.BackgroundColor3 = Color3.fromRGB(18, 26, 45)
+Content.Parent = Main
+
+Instance.new("UICorner", Content)
+
+local Status = Instance.new("TextLabel")
+Status.Size = UDim2.new(1, -20, 0, 45)
+Status.Position = UDim2.fromOffset(10, 10)
+Status.BackgroundTransparency = 1
+Status.Text = "Welcome to King Empire!"
+Status.TextColor3 = Color3.new(1, 1, 1)
+Status.TextSize = 18
+Status.Font = Enum.Font.GothamBold
+Status.Parent = Content
+
+local function createButton(parent, name, position, callback)
+    local Button = Instance.new("TextButton")
+    Button.Size = UDim2.new(1, -10, 0, 36)
+    Button.Position = position
+    Button.BackgroundColor3 = Color3.fromRGB(25, 65, 125)
+    Button.Text = name
+    Button.TextColor3 = Color3.new(1, 1, 1)
+    Button.TextSize = 13
+    Button.Font = Enum.Font.GothamBold
+    Button.Parent = parent
+
+    Instance.new("UICorner", Button)
+    Button.MouseButton1Click:Connect(callback)
+
+    return Button
+end
+
+local pages = {
+    "Main",
+    "Boss Hunter",
+    "Auto Farm",
+    "Server Hop",
+    "Sea 2",
+    "Sea 3",
+    "Settings"
+}
+
+for i, name in ipairs(pages) do
+    createButton(Sidebar, name,
+        UDim2.fromOffset(0, (i-1)*39),
+        function()
+            Status.Text = name
+        end
+    )
+end
+
+local function demoToggle(name)
+    local enabled = false
+
+    createButton(Content, name .. ": OFF",
+        UDim2.fromOffset(10, 65),
+        function(button)
+            enabled = not enabled
+            Status.Text = name ..
+                (enabled and " : ON" or " : OFF")
+        end
+    )
+end
+
+demoToggle("Auto Farm Demo")
+demoToggle("Auto Boss Hop Demo")
+
+createButton(Content, "START",
+    UDim2.fromOffset(10, 165),
+    function()
+        Status.Text = "KING EMPIRE STARTED!"
+    end
+)
+
+createButton(Content, "STOP",
+    UDim2.fromOffset(175, 165),
+    function()
+        Status.Text = "All Demo Tasks Stopped"
+    end
+)
+
+print("KING EMPIRE HUB LOADED")
